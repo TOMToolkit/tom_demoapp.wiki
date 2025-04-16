@@ -7,8 +7,9 @@ A typical integration point implementation will require you to add the appropria
 ## URL Paths
 ### AppConfig Method: `include_url_paths`
 
-### Descirption:
+### Description:
 Integration point for adding URL patterns to the Tom Common URL configuration. 
+
 This method should return a list of URL patterns to be included in the main URL configuration.
 
 ### How to Use:
@@ -18,18 +19,44 @@ urlpatterns = [ path('myapp/', include('my_app.urls', namespace='myapp'))]
 ```
 
 ## Target Detail Buttons
+### AppConfig Method: `target_detail_buttons`
+### Description:
+Integration point for adding buttons to the target detail view.
+
+This method should return a list of dictionaries, each containing the keys:
+* 'namespace': The namespace of the app that provides the button's view
+* 'title': The title of the button
+* 'class': The CSS class of the button
+* 'text': The text of the button
+
+Including this integration point will add a button immediately under the target name on the Target Detail page with the specified credentials.
+
 ![image](https://github.com/user-attachments/assets/77d3ad21-797f-4e51-ad85-d9c102cc79b6)
+### How to Use:
+The dictionary elements described above will be used to create a button.
+The `class` element value can refer to the bootstrap custom style class for [Buttons](https://getbootstrap.com/docs/4.0/components/buttons/).
 
 ## Navbar Items
-![image](https://github.com/user-attachments/assets/cbbc063e-bc0a-403d-8bb0-a86cf9e76a73)
+### AppConfig Method: `nav_items`
+### Description:
+Integration point for adding items to the navbar.
 
+This method should return a list of dictionaries that include a `partial` key pointing to the html templates to be included in the navbar. The `position` key, if included, should be either "left" or "right" to specify which side of the navbar the partial should be included on. If not included, a left side nav item is assumed.
+
+![image](https://github.com/user-attachments/assets/cbbc063e-bc0a-403d-8bb0-a86cf9e76a73)
+### How to Use:
+A [partial](https://github.com/TOMToolkit/tom_demoapp/blob/dev/tom_demoapp/templates/tom_demoapp/partials/navbar_list_demo.html) is needed that represents the actual html to be placed into the Nav bar. The path to this partial is included as the partial element in the dictionaries returned by the `nav_items` method.
 
 ## Profile details
+### AppConfig Method: `profile_details`
+### Description:
 ![image](https://github.com/user-attachments/assets/cbb694a1-561a-441e-971c-c8cd4bb7745b)
-
+### How to Use:
 
 
 ## User Lists
+### AppConfig Method: `user_lists`
+### Description:
 ![image](https://github.com/user-attachments/assets/f4bba5a3-d213-4bc6-a170-18d1e53fccee)
-
+### How to Use:
 
