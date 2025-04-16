@@ -1,3 +1,9 @@
+# Integration Point Basics
+Integrating your custom apps into the TOMToolkit may involve taking advantage of specific integration points within the toolkit. These integration points are built-in places where the toolkit will incorporate code from your `custom_code` app to allow users access to your code without you having to overwrite any fundamental TOMToolkit pages.
+
+
+
+# Example Integration Points
 ## URL Paths
 
 ## Target Detail Buttons
