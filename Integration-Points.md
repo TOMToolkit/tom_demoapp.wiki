@@ -51,7 +51,7 @@ This method should return a list of dictionaries that include a `partial` key po
 A [partial](https://github.com/TOMToolkit/tom_demoapp/blob/dev/tom_demoapp/templates/tom_demoapp/partials/navbar_list_demo.html) is needed that represents the actual html (typically a list of links) to be placed into the Nav bar. The path to this partial is included as the partial element in the dictionaries returned by the `nav_items` method.
 
 
-## Profile details
+## Profile Details
 ### AppConfig Method: `profile_details`
 ### Description:
 Integration point for adding items to the user profile page. Profile items will be added in two columns, split as evenly as possible by number of items.
