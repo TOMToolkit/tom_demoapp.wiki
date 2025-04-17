@@ -4,6 +4,8 @@ Integrating your custom apps into the TOMToolkit may involve taking advantage of
 A typical integration point implementation will require you to add the appropriate method to your `apps.py` as well as some piece of code that will be implemented. The TOMToolkit will check the AppConfig for each installed app, and use the appropriate method to impleme
 
 # Example Integration Points
+
+
 ## URL Paths
 ### AppConfig Method: `include_url_paths`
 
@@ -36,6 +38,7 @@ Including this integration point will add a button immediately under the target 
 The dictionary elements described above will be used to create a button.
 The `class` element value can refer to the bootstrap custom style class for [Buttons](https://getbootstrap.com/docs/4.0/components/buttons/).
 
+
 ## Navbar Items
 ### AppConfig Method: `nav_items`
 ### Description:
@@ -46,6 +49,7 @@ This method should return a list of dictionaries that include a `partial` key po
 ![image](https://github.com/user-attachments/assets/cbbc063e-bc0a-403d-8bb0-a86cf9e76a73)
 ### How to Use:
 A [partial](https://github.com/TOMToolkit/tom_demoapp/blob/dev/tom_demoapp/templates/tom_demoapp/partials/navbar_list_demo.html) is needed that represents the actual html (typically a list of links) to be placed into the Nav bar. The path to this partial is included as the partial element in the dictionaries returned by the `nav_items` method.
+
 
 ## Profile details
 ### AppConfig Method: `profile_details`
@@ -58,9 +62,16 @@ This method should return a list of dictionaries that include a `partial` key po
 ### How to Use:
 Both an html [partial](https://github.com/TOMToolkit/tom_demoapp/blob/dev/tom_demoapp/templates/tom_demoapp/partials/profile_demo.html) and [method](https://github.com/TOMToolkit/tom_demoapp/blob/44a0fad223a615f11a9d8a180a171dc686092f03/tom_demoapp/templatetags/demo_extras.py#L11) returning context for the partial must be included. 
 
+
 ## User Lists
 ### AppConfig Method: `user_lists`
 ### Description:
+Integration point for adding items to the user list page.
+
+This method should return a list of dictionaries that include a `partial` key pointing to the path of the html user_list partial. The `context` key should point to the dot separated string path to the templatetag that will return a dictionary containing new context for the accompanying partial. 
+
+Typically, this partial will be a bootstrap table displaying some app specific user list or similar.
+
 ![image](https://github.com/user-attachments/assets/f4bba5a3-d213-4bc6-a170-18d1e53fccee)
 ### How to Use:
-
+Both an html [partial](https://github.com/TOMToolkit/tom_demoapp/blob/dev/tom_demoapp/templates/tom_demoapp/partials/demo_user_list.html) and [method](https://github.com/TOMToolkit/tom_demoapp/blob/44a0fad223a615f11a9d8a180a171dc686092f03/tom_demoapp/templatetags/demo_extras.py#L33) returning context for the partial must be included. 
