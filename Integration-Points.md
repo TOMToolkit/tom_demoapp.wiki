@@ -45,14 +45,18 @@ This method should return a list of dictionaries that include a `partial` key po
 
 ![image](https://github.com/user-attachments/assets/cbbc063e-bc0a-403d-8bb0-a86cf9e76a73)
 ### How to Use:
-A [partial](https://github.com/TOMToolkit/tom_demoapp/blob/dev/tom_demoapp/templates/tom_demoapp/partials/navbar_list_demo.html) is needed that represents the actual html to be placed into the Nav bar. The path to this partial is included as the partial element in the dictionaries returned by the `nav_items` method.
+A [partial](https://github.com/TOMToolkit/tom_demoapp/blob/dev/tom_demoapp/templates/tom_demoapp/partials/navbar_list_demo.html) is needed that represents the actual html (typically a list of links) to be placed into the Nav bar. The path to this partial is included as the partial element in the dictionaries returned by the `nav_items` method.
 
 ## Profile details
 ### AppConfig Method: `profile_details`
 ### Description:
+Integration point for adding items to the user profile page. Profile items will be added in two columns, split as evenly as possible by number of items.
+
+This method should return a list of dictionaries that include a `partial` key pointing to the path of the html profile partial. The `context` key should point to the dot separated string path to the templatetag that will return a dictionary containing new context for the accompanying partial. Typically, this partial will be a bootstrap card displaying some app specific user data.
+
 ![image](https://github.com/user-attachments/assets/cbb694a1-561a-441e-971c-c8cd4bb7745b)
 ### How to Use:
-
+Both an html [partial](https://github.com/TOMToolkit/tom_demoapp/blob/dev/tom_demoapp/templates/tom_demoapp/partials/profile_demo.html) and [method](https://github.com/TOMToolkit/tom_demoapp/blob/44a0fad223a615f11a9d8a180a171dc686092f03/tom_demoapp/templatetags/demo_extras.py#L11) returning context for the partial must be included. 
 
 ## User Lists
 ### AppConfig Method: `user_lists`
