@@ -6,6 +6,7 @@ The `tom_demoapp` repository is meant to be an example code base for incorporati
 **Integration points:**
 * [URL Paths](https://github.com/TOMToolkit/tom_demoapp/wiki/Integration-Points#url-paths)
 * [Target Detail Buttons](https://github.com/TOMToolkit/tom_demoapp/wiki/Integration-Points#target-detail-buttons)
+* [Target Detail Tabs](https://github.com/TOMToolkit/tom_demoapp/wiki/Integration-Points#target-detail-tabs)
 * [Navbar Items](https://github.com/TOMToolkit/tom_demoapp/wiki/Integration-Points#navbar-items)
 * [Profile Details](https://github.com/TOMToolkit/tom_demoapp/wiki/Integration-Points#profile-details)
 * [User Lists](https://github.com/TOMToolkit/tom_demoapp/wiki/Integration-Points#user-lists)
