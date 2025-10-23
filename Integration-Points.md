@@ -39,6 +39,19 @@ The dictionary elements described above will be used to create a button.
 The `class` element value can refer to the bootstrap custom style class for [Buttons](https://getbootstrap.com/docs/4.0/components/buttons/).
 
 
+## Target Detail Tabs
+### AppConfig Method: `target_detail_tabs`
+### Description:
+Integration point for adding tabs to the Target Detail Page.
+
+This method should return a list of dictionaries that include a `partial` key pointing to the html templates to be displayed as a tab. The `label` key should be the string to be displayed on the tab itself. If there is any context for the partial, it should be included as a dot-separated path to the context method.
+
+<img width="888" height="279" alt="tom_target_tab" src="https://github.com/user-attachments/assets/c3280fd4-49ec-45f0-a17c-61ae82a454ee" />
+
+### How to Use:
+A partial is needed that represents the actual html to be displayed in the tab. The path to this partial is included as the partial element in the dictionaries returned by the `target_detail_tabs` method. 
+
+
 ## Navbar Items
 ### AppConfig Method: `nav_items`
 ### Description:
