@@ -57,7 +57,7 @@ A partial is needed that represents the actual html to be displayed in the tab. 
 ### Description:
 Integration point for adding items to the navbar.
 
-This method should return a list of dictionaries that include a `partial` key pointing to the html templates to be included in the navbar. The `position` key, if included, should be either "left" or "right" to specify which side of the navbar the partial should be included on. If not included, a left side nav item is assumed.
+This method should return a list of dictionaries that include a `partial` key pointing to the html templates to be included in the navbar. An optional `context` key may be included that should point to the dot separated string path to the templatetag that will return a dictionary containing new context for the accompanying partial. The `position` key, if included, should be either "left" or "right" to specify which side of the navbar the partial should be included on. If not included, a left side nav item is assumed.
 
 ![image](https://github.com/user-attachments/assets/cbbc063e-bc0a-403d-8bb0-a86cf9e76a73)
 ### How to Use:
