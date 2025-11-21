@@ -26,9 +26,9 @@ urlpatterns = [ path('myapp/', include('my_app.urls', namespace='myapp'))]
 Integration point for adding buttons to the target detail view.
 
 This method should return a list of dictionaries, each containing the keys:
-This method should return a list of dictionaries that include a `partial` key pointing to the html templates to be included in the navbar. An optional `context` key may be included that should point to the dot separated string path to the templatetag that will return a dictionary containing new context for the accompanying partial.
+This method should return a list of dictionaries that include a `partial` key pointing to the html template to be included under the Target Name. These are typically buttons or links relating to actions for that specific target.  An optional `context` key may be included that should point to the dot separated string path to the templatetag that will return a dictionary containing new context for the accompanying partial.
 
-Including this integration point will add a button immediately under the target name on the Target Detail page with the specified credentials.
+Including this integration point will add a button immediately under the target name on the Target Detail page.
 
 ![image](https://github.com/user-attachments/assets/77d3ad21-797f-4e51-ad85-d9c102cc79b6)
 ### How to Use:
