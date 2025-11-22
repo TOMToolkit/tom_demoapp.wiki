@@ -32,8 +32,8 @@ Including this integration point will add a button immediately under the target 
 
 ![image](https://github.com/user-attachments/assets/77d3ad21-797f-4e51-ad85-d9c102cc79b6)
 ### How to Use:
-The dictionary elements described above will be used to create a button.
-The `class` element value can refer to the bootstrap custom style class for [Buttons](https://getbootstrap.com/docs/4.0/components/buttons/).
+The [partial](https://github.com/TOMToolkit/tom_demoapp/blob/f49c3ae2cdfe1ae2f55042e50b731215f5757d3f/tom_demoapp/templates/tom_demoapp/partials/demo_button.html) and context described above will be used to create a button.
+The `class` element value in the partial can refer to the bootstrap custom style class for [Buttons](https://getbootstrap.com/docs/4.0/components/buttons/).
 
 
 ## Target Detail Tabs
