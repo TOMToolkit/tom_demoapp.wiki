@@ -85,3 +85,18 @@ Typically, this partial will be a bootstrap table displaying some app specific u
 ![image](https://github.com/user-attachments/assets/f4bba5a3-d213-4bc6-a170-18d1e53fccee)
 ### How to Use:
 Both an html [partial](https://github.com/TOMToolkit/tom_demoapp/blob/dev/tom_demoapp/templates/tom_demoapp/partials/demo_user_list.html) and [method](https://github.com/TOMToolkit/tom_demoapp/blob/44a0fad223a615f11a9d8a180a171dc686092f03/tom_demoapp/templatetags/demo_extras.py#L33) returning context for the partial must be included. 
+
+## Data Services
+### AppConfig Method: `data_services`
+### Description:
+Integration point for adding dataservices to the nav bar drop down and "Catalog Search" menu on the Targets Page.
+
+This method should return a list of dictionaries that include a `class` key pointing to the dot separated path of the `DataService` class.  
+
+Typically, this class will be an extension of the `tom_dataservices.dataservices.DataService'.
+
+<img width="1302" height="440" alt="image" src="https://github.com/user-attachments/assets/3a34004f-1e13-4c14-b889-267630483cfa" />
+<img width="1302" height="440" alt="image" src="https://github.com/user-attachments/assets/21b017fc-1efd-4489-a487-d2992d22d9ed" />
+
+### How to Use:
+A [DataService](https://tom-toolkit.readthedocs.io/en/stable/brokers/create_dataservice.html) is required. 
