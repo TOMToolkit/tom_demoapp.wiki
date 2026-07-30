@@ -11,8 +11,7 @@ The `tom_demoapp` repository is meant to be an example code base for incorporati
 * [Profile Details](https://github.com/TOMToolkit/tom_demoapp/wiki/Integration-Points#profile-details)
 * [User Lists](https://github.com/TOMToolkit/tom_demoapp/wiki/Integration-Points#user-lists)
 * [Data Services](https://github.com/TOMToolkit/tom_demoapp/wiki/Integration-Points#data-services)
-* [Observation Facilities](https://github.com/TOMToolkit/tom_demoapp/wiki/Integration-Points#observation_facililites)
-
+* [Observation Facilities](https://github.com/TOMToolkit/tom_demoapp/wiki/Integration-Points#observation-facililites)
 
 **Advanced Features:**
 * [Encrypted fields]()
