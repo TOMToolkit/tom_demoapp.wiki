@@ -109,12 +109,12 @@ Integration point for including observation facilities in the TOM.
 
 This method should return a list of dictionaries, one per facility your app provides:
 - `class` (required): dot separated path to a Facility class (an extension of `BaseRoboticObservationFacility` or `BaseManualObservationFacility`).
-- `url` (optional): the namespaced URL name of the facility's landing page. When present, the facility appears as a menu item in the navbar **Facilities** dropdown, linking to that page. Omit `url` for a facility with no landing page: it is still fully registered (observe buttons on the Target Detail page, observation forms) but gets no navbar menu item. If no installed app supplies a `url`, the Facilities dropdown is not displayed at all.
+- `url` (optional): the namespaced URL name of the facility's index page. When present, the facility appears as a menu item in the navbar **Facilities** dropdown, linking to that page. Omit `url` for a facility with no index page: it is still fully registered (observe buttons on the Target Detail page, observation forms) but gets no navbar menu item. If no installed app supplies a `url`, the Facilities dropdown is not displayed at all.
 
 Facilities from this integration point are combined with `settings.TOM_FACILITY_CLASSES` by `tom_observations.facility.get_service_classes()`, so a TOM only needs to add your app to `INSTALLED_APPS` — no settings changes are required. A facility appearing in both sources (same facility `name`) is registered once.
 
 ### How to Use:
-[demo_facility.py](https://github.com/TOMToolkit/tom_demoapp/blob/dev/tom_demoapp/demo_facility.py) shows a minimal Facility class (and its observation Form), and [apps.py](https://github.com/TOMToolkit/tom_demoapp/blob/dev/tom_demoapp/apps.py) the AppConfig method. The landing page is an ordinary view in your app's [urls.py](https://github.com/TOMToolkit/tom_demoapp/blob/dev/tom_demoapp/urls.py) — note that the `url` value must include your app's URL namespace (whatever `include_url_paths` used as `namespace`):
+[demo_facility.py](https://github.com/TOMToolkit/tom_demoapp/blob/dev/tom_demoapp/demo_facility.py) shows a minimal Facility class (and its observation Form), and [apps.py](https://github.com/TOMToolkit/tom_demoapp/blob/dev/tom_demoapp/apps.py) the AppConfig method. The facility index page is an ordinary view in your app's [urls.py](https://github.com/TOMToolkit/tom_demoapp/blob/dev/tom_demoapp/urls.py) — note that the `url` value must include your app's URL namespace (whatever `include_url_paths` used as `namespace`):
 
 ```python
 def observation_facilities(self):
