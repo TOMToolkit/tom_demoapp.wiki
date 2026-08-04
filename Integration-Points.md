@@ -99,8 +99,7 @@ Typically, this class will be an extension of the `tom_dataservices.dataservices
 <img width="1302" height="440" alt="image" src="https://github.com/user-attachments/assets/21b017fc-1efd-4489-a487-d2992d22d9ed" />
 
 ### How to Use:
-A [DataService](https://tom-toolkit.readthedocs.io/en/stable/brokers/create_dataservice.html) is required. 
-
+A [DataService](https://tom-toolkit.readthedocs.io/en/stable/data_services/create_dataservice.html) is required.
 
 ## Observation Facilities
 ### AppConfig Method: `observation_facilities`
