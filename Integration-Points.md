@@ -106,19 +106,77 @@ A [DataService](https://tom-toolkit.readthedocs.io/en/stable/data_services/creat
 ### Description:
 Integration point for including observation facilities in the TOM.
 
-This method should return a list of dictionaries, one per facility your app provides:
-- `class` (required): dot separated path to a Facility class (an extension of `BaseRoboticObservationFacility` or `BaseManualObservationFacility`).
-- `url` (optional): the namespaced URL name of the facility's index page. When present, the facility appears as a menu item in the navbar **Facilities** dropdown, linking to that page. Omit `url` for a facility with no index page: it is still fully registered (observe buttons on the Target Detail page, observation forms) but gets no navbar menu item. If no installed app supplies a `url`, the Facilities dropdown is not displayed at all.
+This method returns a list of dictionaries, one dictionary per facility that your app provides:
+- `class` (required): dot separated path to a Facility class (a subclass of `BaseObservationFacility`,
+usually via `BaseRoboticObservationFacility` or `BaseManualObservationFacility`).
 
-Facilities from this integration point are combined with `settings.TOM_FACILITY_CLASSES` by `tom_observations.facility.get_service_classes()`, so a TOM only needs to add your app to `INSTALLED_APPS` — no settings changes are required. A facility appearing in both sources (same facility `name`) is registered once.
+When using this integration point, the TOM only needs your app in `settings.INSTALLED_APPS`.
+This is because facilities advertised by this integration point are combined with those listed in
+`settings.TOM_FACILITY_CLASSES` by `tom_observations.facility.get_service_classes()`.
+Thus, facilities implementing this integration point need not be listed in both places.
+
+**Navbar menu items.** For a facility to appear in the navbar **Facilities** dropdown,
+its Facility class must set `detail_url_name`. This class attribute is the namespaced
+URL name of its detail page. A facility that leaves `detail_url_name` unset (or ``None``)
+has no navbar menu item. (If no facility sets it, the dropdown itself is not displayed).
 
 ### How to Use:
-[demo_facility.py](https://github.com/TOMToolkit/tom_demoapp/blob/dev/tom_demoapp/demo_facility.py) shows a minimal Facility class (and its observation Form), and [apps.py](https://github.com/TOMToolkit/tom_demoapp/blob/dev/tom_demoapp/apps.py) the AppConfig method. The facility index page is an ordinary view in your app's [urls.py](https://github.com/TOMToolkit/tom_demoapp/blob/dev/tom_demoapp/urls.py) — note that the `url` value must include your app's URL namespace (whatever `include_url_paths` used as `namespace`):
+The example below is condensed from [tom_demoapp](https://github.com/TOMToolkit/tom_demoapp).
+
+The integration point methods in **[apps.py](https://github.com/TOMToolkit/tom_demoapp/blob/dev/tom_demoapp/apps.py)** register the facility and mount the app's URLs:
 
 ```python
-def observation_facilities(self):
-    return [{'class': f'{self.name}.demo_facility.DemoFacility',
-             'url': f'{self.short_name}:facility-index'}]
+class TomDemoappConfig(AppConfig):
+    name = 'tom_demoapp'  # required by Django: the Python path to the app's package
+    route_prefix = 'demoapp'  # TOMToolkit convention: prefixes every route in urls.py
+
+    def include_url_paths(self):
+        return [
+            path(f'{self.route_prefix}/', include(f'{self.name}.urls'))
+        ]
+
+    def observation_facilities(self):
+        return [{'class': f'{self.name}.demo_facility.DemoFacility'}]
 ```
 
-For real-world implementations of this integration point, see [tom_cfht](https://github.com/TOMToolkit/tom_cfht).
+**[urls.py](https://github.com/TOMToolkit/tom_demoapp/blob/dev/tom_demoapp/urls.py)** routes the facilty detail page:
+
+```python
+from tom_demoapp.apps import TomDemoappConfig
+
+# app_name supplies the '<namespace>:' half of this app's URL names; deriving it from
+# the AppConfig means the namespace and the package name can never disagree.
+app_name = TomDemoappConfig.name
+
+urlpatterns = [
+    path('facility/',
+         TemplateView.as_view(template_name='tom_demoapp/facility_detail.html'),
+         name='facility-detail'),
+]
+```
+
+**[demo_facility.py](https://github.com/TOMToolkit/tom_demoapp/blob/dev/tom_demoapp/demo_facility.py)** points the facility at its page:
+
+```python
+from tom_demoapp.apps import TomDemoappConfig
+
+class DemoFacility(BaseRoboticObservationFacility):
+    name = 'DemoFacility'
+    detail_url_name = f'{TomDemoappConfig.name}:facility-detail'  # 'tom_demoapp:facility-detail'
+```
+
+That's it: the facility is registered, appears in the navbar **Facilities**
+dropdown, and its menu item links to `/demoapp/facility/`. Two different strings (the URL name and the URL path) are at work — the navbar renders its link by calling `reverse()`
+on the URL *name* to get the URL *path*. 
+
+|  | example | assembled from | used by |
+|---|---|---|---|
+| **URL path** | `/demoapp/facility/` | `route_prefix` (apps.py) + the route `'facility/'` (urls.py) | the browser: where the page lives |
+| **URL name** | `tom_demoapp:facility-detail` | `app_name` + `name=` (both urls.py) | code: `detail_url_name`, `reverse()`, `{% url %}` |
+
+### Trouble-shooting:
+A `detail_url_name` that fails to `reverse()` is skipped with a warning in the logs.
+So, if a facility you expect is missing from the navbar menu, check the logs for a
+ NoReverseMatch warning, then check for a typo in `detail_url_name` and that your
+ `urls.py` declares `app_name`, which supplies the namespace and without it the
+ app's URL names are un-namespaced).
