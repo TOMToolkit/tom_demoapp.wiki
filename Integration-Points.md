@@ -114,7 +114,7 @@ usually via `BaseRoboticObservationFacility` or `BaseManualObservationFacility`)
 <img width="608" height="123" alt="image" src="https://github.com/user-attachments/assets/6e47aeda-6f44-47a9-b665-fc5c4d9b4feb" />
 
 ### How to Use:
-A [Facility]() is required. 
+A [Facility](https://github.com/TOMToolkit/tom_demoapp/blob/dev/tom_demoapp/demo_facility.py) is required. 
 
 Once this is available, and your `apps.py` is configured as described above, the facility should appear on the Target Detail page.
 
